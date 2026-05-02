@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Design Studio | Modern Architecture & Interiors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+
+        :root {
+            --accent: #c5a059;
+            --dark: #1a1a1a;
+            --light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1600585154340-be6191fe7e0b?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #b08d4a;
+            transform: translateY(-2px);
+        }
+
+        .sticky-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-item.active i {
+            transform: rotate(180deg);
+        }
+
+        #notification {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-10 flex justify-between items-center">
+        <div class="brand text-2xl font-bold tracking-tighter">AURA.</div>
+        <div class="hidden md:flex space-x-8 text-sm font-semibold uppercase tracking-widest">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">Studio</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#process" class="nav-link">Process</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <div class="md:hidden">
+            <button id="menuBtn" class="text-2xl"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-white z-40 hidden flex-col items-center justify-center space-y-8 text-2xl font-bold">
+        <button id="closeMenu" class="absolute top-10 right-10"><i class="fas fa-times"></i></button>
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#about" class="mobile-nav-link">Studio</a>
+        <a href="#services" class="mobile-nav-link">Services</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient flex items-center justify-center text-center text-white px-4">
+        <div class="max-w-4xl">
+            <p class="uppercase tracking-[0.3em] mb-4 text-sm animate-pulse">Boutique Architecture Firm</p>
+            <h1 class="text-5xl md:text-8xl font-bold mb-8 leading-tight">Defining the Art of Living.</h1>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#projects" class="btn-primary px-8 py-4 rounded-sm text-sm uppercase tracking-widest font-bold">View Portfolio</a>
+                <a href="#contact" class="border border-white hover:bg-white hover:text-black px-8 py-4 rounded-sm text-sm uppercase tracking-widest font-bold transition-all">Start a Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+            <h2 class="text-4xl md:text-5xl mb-8">We believe that great design is a dialogue between site and structure.</h2>
+            <p class="text-gray-600 mb-6 leading-relaxed">Founded in 2012, Aura Design Studio is an award-winning architecture and interior design firm based in San Francisco. We specialize in creating spaces that are both functionally efficient and emotionally resonant.</p>
+            <p class="text-gray-600 mb-10 leading-relaxed">Our process is collaborative, transparent, and focused on the longevity of every material used. We don't just build houses; we curate experiences.</p>
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div>
+                    <span class="block text-3xl font-bold text-[#c5a059]">120+</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">Projects</span>
+                </div>
+                <div>
+                    <span class="block text-3xl font-bold text-[#c5a059]">15</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">Awards</span>
+                </div>
+                <div>
+                    <span class="block text-3xl font-bold text-[#c5a059]">8</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-400">Countries</span>
+                </div>
+            </div>
+        </div>
+        <div class="relative">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1000" alt="Our Studio" class="rounded-lg shadow-2xl">
+            <div class="absolute -bottom-6 -left-6 bg-white p-8 shadow-xl hidden lg:block">
+                <p class="italic text-lg">"Architecture is a visual art, and the buildings speak for themselves."</p>
+                <p class="mt-4 font-bold uppercase text-xs tracking-widest text-[#c5a059]">— Saffi Ullah, Founder</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section (New) -->
+    <section class="py-24 px-10 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16">
+                <p class="uppercase tracking-widest text-xs text-gray-500 mb-2 text-center">The Minds Behind Aura</p>
+                <h2 class="text-4xl md:text-5xl text-center">Meet Our Lead Architects</h2>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="group">
+                    <div class="overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=600" alt="Architect" class="grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold">Marcus Thorne</h3>
+                    <p class="text-[#c5a059] text-xs uppercase tracking-widest mb-2">Design Director</p>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=600" alt="Architect" class="grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold">Elena Rossi</h3>
+                    <p class="text-[#c5a059] text-xs uppercase tracking-widest mb-2">Head of Interiors</p>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=600" alt="Architect" class="grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold">David Chen</h3>
+                    <p class="text-[#c5a059] text-xs uppercase tracking-widest mb-2">Senior Architect</p>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600" alt="Architect" class="grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold">Sarah Jenkins</h3>
+                    <p class="text-[#c5a059] text-xs uppercase tracking-widest mb-2">Sustainability Expert</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="bg-zinc-900 py-24 px-10 text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl mb-4">Our Services</h2>
+                <div class="h-1 w-20 bg-[#c5a059] mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-10 border border-zinc-800 hover:bg-zinc-800 transition-all cursor-default">
+                    <i class="fas fa-home text-4xl text-[#c5a059] mb-6"></i>
+                    <h3 class="text-2xl mb-4">Residential Architecture</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">From modern villas to luxury apartments, we design homes that reflect the personality and lifestyle of the residents.</p>
+                </div>
+                <div class="p-10 border border-zinc-800 hover:bg-zinc-800 transition-all cursor-default">
+                    <i class="fas fa-couch text-4xl text-[#c5a059] mb-6"></i>
+                    <h3 class="text-2xl mb-4">Interior Design</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Comprehensive interior curation focusing on textures, light, and bespoke furniture selection.</p>
+                </div>
+                <div class="p-10 border border-zinc-800 hover:bg-zinc-800 transition-all cursor-default">
+                    <i class="fas fa-city text-4xl text-[#c5a059] mb-6"></i>
+                    <h3 class="text-2xl mb-4">Urban Planning</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Large-scale developments that integrate seamlessly with the existing urban fabric and local community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section id="projects" class="py-24">
+        <div class="px-10 max-w-7xl mx-auto mb-12 flex flex-col md:flex-row justify-between items-end gap-6">
+            <div>
+                <p class="uppercase tracking-widest text-xs text-gray-500 mb-2">Portfolio</p>
+                <h2 class="text-4xl md:text-5xl">Featured Works</h2>
+            </div>
+            <div class="flex gap-4 text-xs font-bold uppercase tracking-widest overflow-x-auto pb-2 w-full md:w-auto">
+                <button class="filter-btn text-[#c5a059]" data-filter="all">All</button>
+                <button class="filter-btn text-gray-400 hover:text-black transition-all" data-filter="residential">Residential</button>
+                <button class="filter-btn text-gray-400 hover:text-black transition-all" data-filter="commercial">Commercial</button>
+                <button class="filter-btn text-gray-400 hover:text-black transition-all" data-filter="minimalist">Minimalist</button>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 px-0 md:px-4">
+            <!-- Project 1 -->
+            <div class="project-card relative overflow-hidden group h-96" data-category="minimalist residential">
+                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1000" alt="Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="project-overlay absolute inset-0 bg-black/70 flex flex-col justify-center items-center opacity-0 transition-opacity duration-500 text-white p-8">
+                    <p class="uppercase text-xs tracking-widest mb-2 text-[#c5a059]">Villa • Ibiza</p>
+                    <h3 class="text-2xl mb-4">The Obsidian House</h3>
+                    <a href="#" class="text-sm border-b border-[#c5a059] pb-1 hover:text-[#c5a059]">View Case Study</a>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="project-card relative overflow-hidden group h-96" data-category="commercial">
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=1000" alt="Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="project-overlay absolute inset-0 bg-black/70 flex flex-col justify-center items-center opacity-0 transition-opacity duration-500 text-white p-8">
+                    <p class="uppercase text-xs tracking-widest mb-2 text-[#c5a059]">Office • Tokyo</p>
+                    <h3 class="text-2xl mb-4">Zen HQ</h3>
+                    <a href="#" class="text-sm border-b border-[#c5a059] pb-1 hover:text-[#c5a059]">View Case Study</a>
+                </div>
+            </div>
+            <!-- Project 3 -->
+            <div class="project-card relative overflow-hidden group h-96" data-category="residential">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1000" alt="Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="project-overlay absolute inset-0 bg-black/70 flex flex-col justify-center items-center opacity-0 transition-opacity duration-500 text-white p-8">
+                    <p class="uppercase text-xs tracking-widest mb-2 text-[#c5a059]">Penthouse • NY</p>
+                    <h3 class="text-2xl mb-4">Skyloft Gardens</h3>
+                    <a href="#" class="text-sm border-b border-[#c5a059] pb-1 hover:text-[#c5a059]">View Case Study</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section (New) -->
+    <section id="process" class="py-24 px-10 bg-zinc-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <p class="uppercase tracking-widest text-xs text-gray-500 mb-2">Our Methodology</p>
+                <h2 class="text-4xl md:text-5xl">Steps to Excellence</h2>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8 relative">
+                <!-- Step 1 -->
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 bg-white border border-[#c5a059] text-[#c5a059] flex items-center justify-center text-2xl font-bold rounded-full mx-auto mb-6">01</div>
+                    <h3 class="text-xl font-bold">Consultation</h3>
+                    <p class="text-gray-500 text-sm">We listen to your vision, requirements, and lifestyle needs to define the scope.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 bg-white border border-[#c5a059] text-[#c5a059] flex items-center justify-center text-2xl font-bold rounded-full mx-auto mb-6">02</div>
+                    <h3 class="text-xl font-bold">Concept Design</h3>
+                    <p class="text-gray-500 text-sm">Initial sketches and 3D visualizations to explore the aesthetic and spatial potential.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 bg-white border border-[#c5a059] text-[#c5a059] flex items-center justify-center text-2xl font-bold rounded-full mx-auto mb-6">03</div>
+                    <h3 class="text-xl font-bold">Development</h3>
+                    <p class="text-gray-500 text-sm">Detailed technical drawings and material selection to bring precision to the concept.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 bg-white border border-[#c5a059] text-[#c5a059] flex items-center justify-center text-2xl font-bold rounded-full mx-auto mb-6">04</div>
+                    <h3 class="text-xl font-bold">Realization</h3>
+                    <p class="text-gray-500 text-sm">On-site supervision and project management until the final handover.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section (New) -->
+    <section class="py-24 px-10 bg-zinc-900 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 items-center">
+            <div class="md:w-1/3">
+                <p class="uppercase tracking-widest text-xs text-[#c5a059] mb-4">Perspectives</p>
+                <h2 class="text-4xl md:text-5xl leading-tight">What Our Clients Say</h2>
+            </div>
+            <div class="md:w-2/3 grid md:grid-cols-2 gap-8">
+                <div class="bg-zinc-800 p-8 rounded-sm italic">
+                    <p class="mb-6 text-gray-300">"Aura transformed our beach house into a modern sanctuary. Their attention to natural lighting was absolutely world-class."</p>
+                    <p class="font-bold not-italic text-[#c5a059]">— Robert Greenfield, CEO</p>
+                </div>
+                <div class="bg-zinc-800 p-8 rounded-sm italic">
+                    <p class="mb-6 text-gray-300">"The level of detail in the interior planning was beyond our expectations. They didn't just design a building, they designed a feeling."</p>
+                    <p class="font-bold not-italic text-[#c5a059]">— Sophia Martinez, Designer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (New) -->
+    <section class="py-24 px-10 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl text-center mb-16">Common Inquiries</h2>
+            <div class="space-y-4">
+                <div class="faq-item border-b border-gray-200 py-6 cursor-pointer group">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-lg font-semibold group-hover:text-[#c5a059] transition-all">How long does a typical residential project take?</h3>
+                        <i class="fas fa-chevron-down text-sm transition-transform"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-500 py-4">Timeline varies by complexity, but usually ranges from 6 months for interior renovations to 18-24 months for new custom builds.</p>
+                    </div>
+                </div>
+                <div class="faq-item border-b border-gray-200 py-6 cursor-pointer group">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-lg font-semibold group-hover:text-[#c5a059] transition-all">Do you handle project management and construction?</h3>
+                        <i class="fas fa-chevron-down text-sm transition-transform"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-500 py-4">Yes, we offer full project management services, coordinating with vetted contractors to ensure design integrity throughout construction.</p>
+                    </div>
+                </div>
+                <div class="faq-item border-b border-gray-200 py-6 cursor-pointer group">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-lg font-semibold group-hover:text-[#c5a059] transition-all">Is Aura Studio licensed for international projects?</h3>
+                        <i class="fas fa-chevron-down text-sm transition-transform"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-500 py-4">We have successfully completed projects in 8 countries. We partner with local firms for permit management where required by regional law.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-white py-24 px-10">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-5xl mb-8 leading-tight">Ready to build your masterpiece?</h2>
+                <p class="text-gray-500 mb-12">Contact us to schedule a consultation with our design team. We are currently accepting new projects for Q3 and Q4.</p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-map-marker-alt mt-1 text-[#c5a059]"></i>
+                        <div>
+                            <p class="font-bold">Headquarters</p>
+                            <p class="text-gray-500 text-sm">452 Architecture Ave, Suite 100<br>San Francisco, CA 94103</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-envelope mt-1 text-[#c5a059]"></i>
+                        <div>
+                            <p class="font-bold">Email</p>
+                            <p class="text-gray-500 text-sm">hello@auradesign.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-phone mt-1 text-[#c5a059]"></i>
+                        <div>
+                            <p class="font-bold">Phone</p>
+                            <p class="text-gray-500 text-sm">+1 (555) 012-3456</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-zinc-50 p-10 rounded-sm">
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-widest text-gray-400">Full Name</label>
+                            <input type="text" required class="w-full bg-white border-b border-gray-200 p-3 focus:outline-none focus:border-[#c5a059] transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-widest text-gray-400">Email Address</label>
+                            <input type="email" required class="w-full bg-white border-b border-gray-200 p-3 focus:outline-none focus:border-[#c5a059] transition-all">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-gray-400">Interested In</label>
+                        <select class="w-full bg-white border-b border-gray-200 p-3 focus:outline-none focus:border-[#c5a059] transition-all">
+                            <option>Residential Architecture</option>
+                            <option>Commercial Design</option>
+                            <option>Interior Renovation</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-gray-400">Message</label>
+                        <textarea rows="4" required class="w-full bg-white border-b border-gray-200 p-3 focus:outline-none focus:border-[#c5a059] transition-all"></textarea>
+                    </div>
+                    <button type="submit" class="w-full btn-primary py-4 uppercase font-bold tracking-widest text-sm rounded-sm">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 text-white pt-20 pb-10 px-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+            <div class="col-span-1 md:col-span-1">
+                <div class="brand text-3xl font-bold mb-6">AURA.</div>
+                <p class="text-gray-500 text-sm leading-relaxed">Designing tomorrow's classics today. Excellence in architecture, interior, and landscape design.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase text-xs tracking-widest">Navigation</h4>
+                <ul class="text-gray-500 space-y-4 text-sm">
+                    <li><a href="#about" class="hover:text-white transition-all">The Studio</a></li>
+                    <li><a href="#services" class="hover:text-white transition-all">Expertise</a></li>
+                    <li><a href="#projects" class="hover:text-white transition-all">Portfolio</a></li>
+                    <li><a href="#contact" class="hover:text-white transition-all">Journal</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase text-xs tracking-widest">Legal</h4>
+                <ul class="text-gray-500 space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-white transition-all">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition-all">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-white transition-all">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase text-xs tracking-widest">Follow Us</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 border border-zinc-800 rounded-full flex items-center justify-center hover:bg-[#c5a059] transition-all"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 border border-zinc-800 rounded-full flex items-center justify-center hover:bg-[#c5a059] transition-all"><i class="fab fa-pinterest"></i></a>
+                    <a href="#" class="w-10 h-10 border border-zinc-800 rounded-full flex items-center justify-center hover:bg-[#c5a059] transition-all"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-zinc-900 pt-10 text-center text-zinc-600 text-xs tracking-widest uppercase">
+            &copy; 2026 Aura Design Studio. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Success Notification -->
+    <div id="notification" class="bg-green-600 text-white px-6 py-4 rounded-lg shadow-2xl flex items-center gap-3">
+        <i class="fas fa-check-circle text-xl"></i>
+        <span>Your message has been sent successfully!</span>
+    </div>
+
+    <script>
+        // Sticky Navbar Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('sticky-nav', 'shadow-md', 'py-4');
+                navbar.classList.remove('py-6', 'text-white');
+                navbar.classList.add('text-black');
+            } else {
+                navbar.classList.remove('sticky-nav', 'shadow-md', 'py-4', 'text-black');
+                navbar.classList.add('py-6', 'text-white');
+            }
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        menuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+        closeMenu.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Portfolio Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projects = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('text-[#c5a059]'));
+                filterBtns.forEach(b => b.classList.add('text-gray-400'));
+                btn.classList.add('text-[#c5a059]');
+                btn.classList.remove('text-gray-400');
+
+                const filter = btn.dataset.filter;
+
+                projects.forEach(project => {
+                    if (filter === 'all' || project.dataset.category.includes(filter)) {
+                        project.classList.remove('hidden');
+                        setTimeout(() => {
+                            project.style.opacity = '1';
+                            project.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        project.style.opacity = '0';
+                        project.style.transform = 'scale(0.9)';
+                        setTimeout(() => project.classList.add('hidden'), 300);
+                    }
+                });
+            });
+        });
+
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Contact Form Handling
+        const contactForm = document.getElementById('contactForm');
+        const notification = document.getElementById('notification');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const submitBtn = contactForm.querySelector('button');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = "SENDING...";
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                notification.style.display = 'flex';
+                contactForm.reset();
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 5000);
+            }, 1500);
+        });
+
+        // Simple Fade in effect helper
+        const revealOnScroll = () => {
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (sectionTop < windowHeight * 0.85) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>
